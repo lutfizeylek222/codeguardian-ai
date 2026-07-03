@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'projects',
     'analyzer',
 ]
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -107,6 +108,13 @@ USE_TZ = True
 # Static files
 
 STATIC_URL = 'static/'
+
+
+# Media files
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

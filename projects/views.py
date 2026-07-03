@@ -1,13 +1,12 @@
-from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
-
+from rest_framework import generics, permissions
 from .models import Project
 from .serializers import ProjectSerializer
 
 
-class ProjectViewSet(viewsets.ModelViewSet):
+class ProjectListCreateView(generics.ListCreateAPIView):
+
     serializer_class = ProjectSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
         return Project.objects.filter(user=self.request.user)
