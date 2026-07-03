@@ -26,13 +26,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Third Party Apps
     'rest_framework',
     'rest_framework_simplejwt',
 
+    # Local Apps
     'accounts',
     'projects',
+    'analyzer',
 ]
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
