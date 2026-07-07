@@ -11,6 +11,12 @@ class Project(models.Model):
         ("failed", "Failed"),
     ]
 
+    LANGUAGE_CHOICES = [
+        ("en", "English"),
+        ("tr", "Türkçe"),
+        ("ru", "Русский"),
+    ]
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -27,6 +33,12 @@ class Project(models.Model):
         upload_to="projects/",
         blank=True,
         null=True
+    )
+
+    language = models.CharField(
+        max_length=2,
+        choices=LANGUAGE_CHOICES,
+        default="en"
     )
 
     status = models.CharField(
