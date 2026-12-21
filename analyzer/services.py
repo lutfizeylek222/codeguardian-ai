@@ -145,6 +145,7 @@ Pylint:
 Bandit:
 {bandit_report}
 
+
 Radon:
 {radon_report}
 
@@ -159,14 +160,14 @@ The report must include:
 """
 
     response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "codellama",
-            "prompt": prompt,
-            "stream": False,
-        },
-        timeout=300,
-    )
+    "http://host.docker.internal:11434/api/generate",
+    json={
+        "model": "codellama",
+        "prompt": prompt,
+        "stream": False,
+    },
+    timeout=600,
+)
 
     response.raise_for_status()
 

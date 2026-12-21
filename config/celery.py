@@ -1,17 +1,40 @@
-import os
+from django.db import models
 
-from celery import Celery
+from projects.models import Project
 
-os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE",
-    "config.settings"
-)
 
-app = Celery("config")
+class Analysis(models.Model):
 
-app.config_from_object(
-    "django.conf:settings",
-    namespace="CELERY"
-)
+    project = models.ForeignKey(
+        Project,
+        on_delete=models.CASCADE,
+        related_name="analyses"
+    )
 
-app.autodiscover_tasks()
+    pylint_report = models.TextField(blank=True)
+
+    bandit_report = models.TextField(blank=True)
+
+    radon_report = models.TextField(blank=True)
+
+    ai_report = models.TextField(blank=True)
+
+    pdf_report = models.FileField(
+        upload_to="reports/",
+        blank=True,
+        null=True
+    )
+
+    # Scores
+    code_quality_score = models.FloatField(default=0)
+
+    security_score = models.FloatField(default=0)
+
+    complexity_score = models.FloatField(default=0)
+
+    overall_score = models.FloatField(default=0)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Analysis - {self.project.name}"
